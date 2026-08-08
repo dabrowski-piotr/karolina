@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxNDEwMUYiLz4KICA8cGF0aCBkPSJNMzIsMTAgTDEwLDUwIEEyNiwyNiAwIDAsMCA1NCw1MCBaIiBmaWxsPSJub25lIiBzdHJva2U9IiNGMEI4QzYiIHN0cm9rZS13aWR0aD0iMi40Ii8+CiAgPHBhdGggZD0iTTIwLDMyIEExNiwxNiAwIDAsMCA0NCwzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOUFBN0U4IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBkPSJNMjUsNDQgQTksOSAwIDAsMCAzOSw0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOUFBN0U4IiBzdHJva2Utd2lkdGg9IjEuNiIgb3BhY2l0eT0iLjY1Ii8+Cjwvc3ZnPgo=">
 <meta name="description" content="dr n. med. Karolina Jakubiec-Wisniewska - specjalistka poloznictwa i ginekologii w Krakowie. Ciaza wysokiego ryzyka, USG plodu, opieka ginekologiczna. 131 opinii, srednia 5,0/5.">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="dr n. med. Karolina Jakubiec-Wisniewska - ginekolog, Krakow">
@@ -14,7 +14,351 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Manrope:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<style>
+:root{
+  --ink:#14101F;
+  --plum:#2E2047;
+  --plum-soft:#3D2C5C;
+  --porcelain:#F7F4F6;
+  --paper:#FFFFFF;
+  --quartz:#F0B8C6;
+  --peri:#9AA7E8;
+  --slate:#6B6478;
+  --line:#E4DCE2;
+  --champagne:#D8C08E;
+
+  --f-display:"Newsreader", Georgia, serif;
+  --f-body:"Manrope", system-ui, -apple-system, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, monospace;
+
+  --w:1180px;
+  --pad:clamp(20px,5vw,64px);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--porcelain);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-weight:400;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+.wrap{max-width:var(--w);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+.eyebrow{
+  font-family:var(--f-mono);
+  font-size:11px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--slate);
+  margin:0 0 18px;
+}
+.eyebrow.on-dark{color:var(--quartz)}
+
+h2.hd{
+  font-family:var(--f-display);
+  font-weight:500;
+  font-size:clamp(29px,4.2vw,47px);
+  line-height:1.18;
+  letter-spacing:0;
+  margin:0 0 22px;
+}
+h2.hd em{font-style:italic;font-weight:500;color:var(--plum-soft)}
+.band--dark h2.hd em{color:var(--quartz)}
+
+.lede{
+  font-size:clamp(16px,1.6vw,19px);
+  color:var(--slate);
+  max-width:62ch;
+  margin:0;
+}
+
+/* ── section rhythm ─────────────────────────────── */
+.band{padding:clamp(64px,9vw,120px) 0}
+.band--dark{background:var(--ink);color:var(--porcelain)}
+.band--dark .lede{color:#B7ADC4}
+.band--paper{background:var(--paper)}
+
+/* ── divider glyph: the sonographic fan ─────────── */
+.glyph{width:34px;height:22px;margin:0 0 26px;opacity:.85}
+
+/* ══ HERO ═══════════════════════════════════════ */
+.hero{
+  position:relative;
+  background:var(--ink);
+  color:var(--porcelain);
+  overflow:hidden;
+  min-height:min(100svh,900px);
+  display:flex;
+  align-items:center;
+  padding:clamp(90px,12vw,120px) 0 clamp(60px,8vw,90px);
+}
+.hero__fan{
+  position:absolute;
+  top:-6%;left:50%;
+  transform:translateX(-50%);
+  width:min(1500px,155vw);
+  height:auto;
+  pointer-events:none;
+  opacity:.9;
+}
+.hero__grid{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:1.25fr .9fr;
+  gap:clamp(32px,5vw,72px);
+  align-items:center;
+  width:100%;
+}
+.hero__name{
+  font-family:var(--f-display);
+  font-weight:500;
+  font-size:clamp(38px,6.2vw,74px);
+  line-height:1.04;
+  letter-spacing:-.005em;
+  margin:0 0 8px;
+}
+.hero__name span{display:block}
+.hero__name .ital{font-style:italic;color:var(--quartz)}
+.hero__deg{
+  font-family:var(--f-mono);
+  font-size:12px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--quartz);
+  margin:0 0 26px;
+}
+.hero__role{
+  font-size:clamp(16px,1.7vw,20px);
+  color:#C4BBD0;
+  max-width:44ch;
+  margin:0 0 38px;
+}
+.hero__role b{color:var(--porcelain);font-weight:600}
+
+.facts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:0;
+  border-top:1px solid rgba(240,184,198,.22);
+  padding-top:22px;
+}
+.fact{padding-right:clamp(20px,3.4vw,44px);margin-right:clamp(20px,3.4vw,44px);border-right:1px solid rgba(240,184,198,.18)}
+.fact:last-child{border-right:0;margin-right:0;padding-right:0}
+.fact__n{
+  font-family:var(--f-display);
+  font-weight:500;
+  font-size:clamp(26px,3vw,36px);
+  line-height:1;
+  display:block;
+}
+.fact__l{
+  font-family:var(--f-mono);
+  font-size:10.5px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#9C92AC;
+  margin-top:8px;
+  display:block;
+}
+.stars{color:var(--quartz);letter-spacing:.12em;font-size:14px}
+
+/* portrait in a sonographic vignette */
+.portrait{position:relative;justify-self:center;width:min(100%,340px)}
+.portrait__ring{
+  position:absolute;inset:-14px;
+  border-radius:999px;
+  border:1px solid rgba(240,184,198,.28);
+}
+.portrait__ring:nth-of-type(2){inset:-30px;border-color:rgba(154,167,232,.18)}
+.portrait__img{
+  border-radius:999px;
+  aspect-ratio:1;
+  object-fit:cover;
+  width:100%;
+  filter:saturate(.92) contrast(1.03);
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  background:linear-gradient(150deg,var(--plum),var(--ink));
+}
+.portrait__fallback{
+  display:none;
+  width:100%;aspect-ratio:1;border-radius:999px;
+  background:linear-gradient(150deg,var(--plum-soft),var(--ink));
+  align-items:center;justify-content:center;
+  font-family:var(--f-display);font-size:64px;color:var(--quartz);
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+}
+.portrait__cap{
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:#8B8199;text-align:center;margin-top:34px;
+}
+
+/* ══ ABOUT ══════════════════════════════════════ */
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,80px)}
+.about p{margin:0 0 18px;color:#463F53}
+.about p:last-child{margin-bottom:0}
+.pull{
+  font-family:var(--f-display);
+  font-size:clamp(20px,2.2vw,27px);
+  line-height:1.45;
+  font-style:italic;
+  font-weight:500;
+  color:var(--plum);
+  border-left:2px solid var(--quartz);
+  padding-left:22px;
+  margin:34px 0;
+}
+
+/* ══ PILLARS ════════════════════════════════════ */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:52px}
+.pillar{background:var(--paper);padding:clamp(26px,3vw,38px)}
+.pillar__k{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--quartz);margin-bottom:14px}
+.pillar__h{font-family:var(--f-display);font-size:21px;line-height:1.25;margin:0 0 10px;font-weight:500}
+.pillar__b{font-size:14.5px;color:var(--slate);margin:0}
+
+/* ══ SCOPE ══════════════════════════════════════ */
+.scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(16px,2.2vw,26px);margin-top:52px}
+.card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:clamp(24px,2.6vw,32px);
+  transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s,border-color .35s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(46,32,71,.09);border-color:var(--quartz)}
+.card h3{font-family:var(--f-display);font-weight:500;font-size:20px;margin:0 0 10px}
+.card p{margin:0;font-size:14.5px;color:var(--slate)}
+
+/* ══ PRICING ════════════════════════════════════ */
+.price-list{margin-top:48px;border-top:1px solid rgba(240,184,198,.2)}
+.price{
+  display:flex;align-items:baseline;gap:16px;
+  padding:20px 4px;
+  border-bottom:1px solid rgba(240,184,198,.14);
+}
+.price__n{font-size:clamp(16px,1.9vw,20px);font-weight:500}
+.price__dots{flex:1;border-bottom:1px dotted rgba(240,184,198,.3);transform:translateY(-4px)}
+.price__v{font-family:var(--f-mono);font-size:clamp(15px,1.8vw,18px);color:var(--quartz);white-space:nowrap}
+.price__v.muted{color:#8B8199;font-size:13px}
+.price-note{font-size:12.5px;color:#8B8199;margin-top:22px;max-width:70ch}
+
+/* ══ REVIEWS (signature) ════════════════════════ */
+.rev{position:relative}
+.rev__stage{
+  background:linear-gradient(165deg,#FCF4F7,#F4EFF6);
+  border:1px solid rgba(240,184,198,.55);
+  border-left:3px solid var(--quartz);
+  border-radius:3px;
+  padding:clamp(32px,4.6vw,64px);
+  min-height:300px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+  margin-top:44px;
+  box-shadow:0 22px 60px rgba(46,32,71,.10);
+}
+.rev__stage::before{
+  content:"";
+  position:absolute;top:-80px;right:-80px;width:260px;height:260px;
+  background:radial-gradient(circle,rgba(154,167,232,.30),transparent 68%);
+  pointer-events:none;
+}
+.rev__q{
+  font-family:var(--f-display);
+  font-weight:500;
+  font-size:clamp(22px,2.6vw,32px);
+  line-height:1.48;
+  color:var(--ink);
+  margin:0 0 30px;
+  transition:opacity .45s ease,transform .45s ease;
+  position:relative;
+}
+.rev__meta{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;
+  font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:#4A4356;
+  transition:opacity .45s ease;
+}
+.rev__who{
+  color:var(--paper);background:var(--plum);
+  font-weight:500;letter-spacing:.12em;
+  padding:5px 12px;border-radius:99px;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(154,167,232,.22);
+  color:#3F478A;
+  padding:5px 11px;border-radius:99px;
+  font-size:11px;letter-spacing:.08em;
+}
+.badge svg{width:11px;height:11px}
+.rev.is-swapping .rev__q,.rev.is-swapping .rev__meta{opacity:0;transform:translateY(8px)}
+
+.rev__bar{display:flex;align-items:center;gap:20px;margin-top:26px;flex-wrap:wrap}
+.btn{
+  font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  background:var(--ink);color:var(--porcelain);
+  border:0;border-radius:99px;padding:14px 26px;cursor:pointer;
+  transition:background .25s,transform .25s;
+}
+.btn:hover{background:var(--plum-soft);transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,.rev__stage:focus-visible{outline:2px solid var(--peri);outline-offset:3px}
+.rev__dots{display:flex;gap:7px}
+.dot{width:6px;height:6px;border-radius:99px;background:var(--line);transition:background .3s,transform .3s}
+.dot.on{background:var(--quartz);transform:scale(1.5)}
+.rev__count{font-family:var(--f-mono);font-size:11px;color:#8B8199;letter-spacing:.12em}
+
+/* ══ PRACTICE ═══════════════════════════════════ */
+.prac{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);align-items:start}
+.info-row{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid rgba(240,184,198,.16)}
+.info-row:last-child{border-bottom:0}
+.info-row dt{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--quartz);width:110px;flex:none;padding-top:4px}
+.info-row dd{margin:0;color:#C4BBD0}
+.info-row dd b{color:var(--porcelain);font-weight:600}
+.map-link{
+  display:inline-flex;align-items:center;gap:9px;margin-top:26px;
+  font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--quartz);text-decoration:none;border-bottom:1px solid rgba(240,184,198,.4);padding-bottom:5px;
+  transition:color .25s,border-color .25s;
+}
+.map-link:hover{color:var(--porcelain);border-color:var(--porcelain)}
+
+/* ══ CTA / FOOTER ═══════════════════════════════ */
+.cta{text-align:center;padding:clamp(70px,10vw,130px) 0}
+.cta h2{font-family:var(--f-display);font-size:clamp(29px,4.4vw,52px);line-height:1.2;margin:0 0 20px;font-weight:500}
+.cta h2 em{font-style:italic;font-weight:500;color:var(--plum-soft)}
+.cta p{color:var(--slate);max-width:52ch;margin:0 auto 36px}
+.btn--lg{padding:18px 38px;font-size:12px;text-decoration:none;display:inline-block}
+
+footer{background:var(--ink);color:#8B8199;padding:46px 0;font-size:12px;line-height:1.7}
+footer a{color:var(--quartz)}
+.foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+
+/* ── reveal ─────────────────────────────────────── */
+.rise{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.rise.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero__grid,.about,.prac{grid-template-columns:1fr}
+  .hero__grid{gap:44px}
+  .portrait{order:-1;width:min(72%,260px)}
+  .fact{padding-right:22px;margin-right:22px}
+  .info-row{flex-direction:column;gap:6px}
+  .info-row dt{width:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .rise{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
 
@@ -306,6 +650,111 @@
   </div>
 </footer>
 
-<script src="assets/js/app.js"></script>
+<script>
+/* ── portrait fallback ─────────────────────────── */
+(function(){
+  var img=document.getElementById('portrait'),fb=document.getElementById('portraitFallback');
+  img.addEventListener('error',function(){img.style.display='none';fb.style.display='flex';});
+})();
+
+/* ── ultrasound sweep ──────────────────────────── */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var g=document.querySelector('.sweep-g');
+  if(!g||!g.animate) return;
+  g.animate(
+    [{transform:'rotate(-30deg)',opacity:.15},
+     {transform:'rotate(0deg)',opacity:.7},
+     {transform:'rotate(30deg)',opacity:.15},
+     {transform:'rotate(0deg)',opacity:.7},
+     {transform:'rotate(-30deg)',opacity:.15}],
+    {duration:9000,iterations:Infinity,easing:'ease-in-out'}
+  );
+})();
+
+/* ── scroll reveal ─────────────────────────────── */
+(function(){
+  var els=document.querySelectorAll('.rise');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);} });
+  },{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+
+/* ── losowe opinie ─────────────────────────────── */
+/* Streszczenia opinii z profilu ZnanyLekarz, napisane własnymi słowami. */
+var REVIEWS=[
+ {t:"Wreszcie ginekolożka, u której nie boję się wizyty. Każdą wątpliwość omawiamy tak długo, jak potrzebuję — i ani razu nie usłyszałam, że na wszystko pomoże poród.",
+  w:"Monika", d:"marzec 2026", s:"konsultacja ginekologiczna + USG", v:"Numer telefonu zweryfikowany"},
+ {t:"Wcześniej leczono mnie po omacku, bez badań. Tutaj po raz pierwszy ktoś naprawdę zajął się problemem, zlecił właściwą diagnostykę — a później poprowadził naszą ciążę.",
+  w:"Agnieszka", d:"styczeń 2026", s:"prowadzenie ciąży", v:"Weryfikacja wizyty"},
+ {t:"Spokojna rozmowa, trafnie dobrane leczenie, zero pośpiechu. Jestem bardzo zadowolona.",
+  w:"B.S.", d:"listopad 2025", s:"konsultacja ginekologiczna + USG", v:"Numer telefonu zweryfikowany"},
+ {t:"Profesjonalizm i empatia naraz: problem wytłumaczony jasnym językiem i realne poczucie, że jestem zaopiekowana.",
+  w:"Karolina", d:"grudzień 2023", s:"konsultacja ginekologiczna + USG", v:"Weryfikacja wizyty"},
+ {t:"Uważna i zaangażowana przez całą wizytę, tłumaczy prosto, a jednocześnie szczegółowo. Wyszłam pod naprawdę dobrym wrażeniem.",
+  w:"Polina", d:"grudzień 2023", s:"konsultacja online", v:"Weryfikacja wizyty"},
+ {t:"Konkretna pomoc i widoczne zaangażowanie. Serdecznie polecam.",
+  w:"O.K.", d:"listopad 2023", s:"konsultacja online", v:"Weryfikacja wizyty"},
+ {t:"Od kilku lat nie zmieniam lekarza — ufam tylko Pani Doktor.",
+  w:"P.M.", d:"październik 2023", s:"prowadzenie ciąży", v:"Weryfikacja wizyty"},
+ {t:"Za każdym razem to samo: profesjonalizm, ciepło i zaangażowanie.",
+  w:"kdn", d:"wrzesień 2023", s:"konsultacja ginekologiczna", v:"Weryfikacja wizyty"},
+ {t:"Miła atmosfera i szczegółowo omówiona każda wątpliwość — jak zwykle.",
+  w:"Olga", d:"wrzesień 2023", s:"konsultacja ginekologiczna", v:"Weryfikacja wizyty"},
+ {t:"Jak zawsze bez zarzutu. Polecam Panią Doktor tym, którzy jeszcze się wahają.",
+  w:"pacjentka", d:"grudzień 2023", s:"konsultacja ginekologiczna + USG", v:"Weryfikacja wizyty"}
+];
+
+(function(){
+  var rev=document.getElementById('rev'),
+      q=document.getElementById('revQ'),
+      m=document.getElementById('revM'),
+      btn=document.getElementById('revBtn'),
+      dots=document.getElementById('revDots'),
+      count=document.getElementById('revCount'),
+      order=[], pos=0, timer=null,
+      reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var check='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6.3 L4.7 9 L10 3"/></svg>';
+
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+  function buildDots(){
+    dots.innerHTML='';
+    REVIEWS.forEach(function(){var s=document.createElement('span');s.className='dot';dots.appendChild(s);});
+  }
+  function paintDots(){
+    [].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===pos);});
+  }
+
+  function render(){
+    var r=REVIEWS[order[pos]];
+    q.textContent='„'+r.t+'”';
+    m.innerHTML='<span class="rev__who">'+r.w+'</span>'+
+                '<span>'+r.d+'</span>'+
+                '<span>'+r.s+'</span>'+
+                '<span class="badge">'+check+r.v+'</span>';
+    count.textContent=(pos+1)+' / '+REVIEWS.length;
+    paintDots();
+  }
+
+  function next(){
+    pos=(pos+1)%order.length;
+    if(pos===0) shuffle(order);
+    if(reduce){render();return;}
+    rev.classList.add('is-swapping');
+    setTimeout(function(){rev.classList.remove('is-swapping');render();},450);
+  }
+
+  function restart(){ if(timer) clearInterval(timer); if(!reduce) timer=setInterval(next,8000); }
+
+  order=shuffle(REVIEWS.map(function(_,i){return i;}));
+  buildDots(); render(); restart();
+
+  btn.addEventListener('click',function(){next();restart();});
+})();
+</script>
 </body>
 </html>
